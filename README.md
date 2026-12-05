@@ -92,6 +92,7 @@ drawio --export --format png --scale 2 --output diagrams/membership-onboarding-s
 clawhunt-2201-membership-onboarding/
 ├─ README.md
 ├─ requirements.txt
+├─ .gitignore
 ├─ diagrams/
 │  ├─ membership-onboarding-swimlane.drawio   # 源文件（可编辑）
 │  ├─ membership-onboarding-swimlane.png      # 6400×2617 / 200 dpi
@@ -155,4 +156,6 @@ clawhunt-2201-membership-onboarding/
 
 - 交付版本：`2201-v1`
 - 仓库：<https://github.com/liaoyuqing/clawhunt-2201-membership-onboarding>
-- 内容提交：见第 9 节（由补推提交追加，图表与数据在该次提交中未变更）
+- 内容提交：`17bcda8b`（首次导入，含全部图表、表格、脚本与自检证据）
+- 说明：本行由补推提交追加，该次补推只新增 `.gitignore` 并移除误入仓库的
+  `scripts/__pycache__/*.pyc`，图表、表格、正文与脚本内容未变更。
