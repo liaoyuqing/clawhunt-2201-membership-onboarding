@@ -21,6 +21,7 @@
 | `docs/checks/acceptance-report.txt` | 38 条断言的自检报告（最近一次 38/38 通过） | 文本 |
 | `docs/checks/png-metrics.txt` | PNG 像素级复核：泳道分隔线、阶段底色、色条、起终点描边 | 文本 |
 | `docs/checks/verify-run.log` | 自检的完整运行输出 | 文本 |
+| `docs/checks/anon-access.txt` | 匿名可读性复核：5 个 URL 未登录直达，均 HTTP 200 | 文本 |
 | `spec/process-model.json` | 泳道 / 图元 / 连线 / 阶段定义（画布 3722×1522 设计单位） | JSON |
 | `spec/step-catalog.json` | 24 步六字段说明 + 7 状态 + 13 条流转 | JSON |
 
@@ -106,7 +107,8 @@ clawhunt-2201-membership-onboarding/
 │     ├─ acceptance-report.txt
 │     ├─ checks.json
 │     ├─ png-metrics.txt
-│     └─ verify-run.log
+│     ├─ verify-run.log
+│     └─ anon-access.txt
 ├─ spec/
 │  ├─ process-model.json                      # 泳道/图元/连线/阶段
 │  └─ step-catalog.json                       # 步骤/状态/流转
@@ -116,6 +118,7 @@ clawhunt-2201-membership-onboarding/
    ├─ build_drawio.py                         # 产线 B：→ .drawio XML
    ├─ build_xlsx.py                           # → Excel 台账
    ├─ verify.py                               # 38 条断言 + 像素级复核
+   ├─ anon_check.py                           # 匿名可读性复核（curl，未登录视角）
    └─ build_all.py                            # 一条命令重建全部产物
 ```
 
@@ -131,6 +134,7 @@ clawhunt-2201-membership-onboarding/
 | 7 状态 + 触发条件/岗位 | 状态枚举 7 行、流转 13 行，端点/条件/岗位齐全 | 同上 AC3 组 + `docs/state-machine.md` |
 | 子流程符号 + 名称 | 3 个子流程为双边框矩形且标签含被引用流程名 | 同上 AC4 组 |
 | 真出图 | PNG 6400×2617/200dpi，PDF 单页矢量，非空白像素占比 45% | `docs/checks/png-metrics.txt` |
+| 仓库匿名可读 | 未带任何凭据拉取归档/图/表，5 个 URL 均 200 | `docs/checks/anon-access.txt`（`python scripts/anon_check.py` 可复跑） |
 
 ## 6. 与相邻工单的 mock 对接点
 
@@ -145,6 +149,7 @@ clawhunt-2201-membership-onboarding/
 | 财务结算 | S11 应收账单、S13 认款勾对 | 账单 ↔ 收款单 ↔ 银行流水 三方以「收款单号」关联 | 多付少付支持部分认款 |
 | 会员数据中台 / 账号服务 | S15 开通企业账号 | 出参：org_id、管理员账号、72 小时邀请链接 | 手机号占用走合并或换绑工单 |
 | 门禁与前台 | S19 制卡、S20 发放 | 卡号与权限分离，名单变更增量写卡 | 制卡机故障降级为 7 天临时访客码 |
+| S1-INT 调研与访谈工具（上游工单） | S01 线索来源、各步「来源」列 | 入参：访谈纪要 / SOP 卡片（Markdown 或 JSON）；出参：步骤说明表「来源」列标注为 `访谈：…`，与流程还原值并列 | 本单未接入真实访谈数据，`来源` 列当前为流程还原；SOP 卡片到位后按其修订并保留原值 |
 
 ## 7. 数据与合规
 
