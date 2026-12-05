@@ -1,0 +1,205 @@
+{
+  "passed": 38,
+  "total": 38,
+  "checks": [
+    {
+      "name": "AC1 泳道数≥8",
+      "ok": true,
+      "detail": "lanes=8 ['会员企业', '招商', '会员经理', '管理层', '财务', '前台', '运营', '会员空间平台']"
+    },
+    {
+      "name": "AC1 泳道名称与需求一致",
+      "ok": true,
+      "detail": "会员企业、招商、会员经理、管理层、财务、前台、运营、会员空间平台"
+    },
+    {
+      "name": "AC1 步骤数≥15",
+      "ok": true,
+      "detail": "steps=24（任务 21 + 子流程 3）"
+    },
+    {
+      "name": "AC1 排他网关≥2",
+      "ok": true,
+      "detail": "gateways=3：资格审核结论、首期款到账校验、房态满足校验"
+    },
+    {
+      "name": "AC1 网关均为菱形且标 X",
+      "ok": true,
+      "detail": "渲染器统一绘制菱形 + 内部 X 标记"
+    },
+    {
+      "name": "AC1 起点名称",
+      "ok": true,
+      "detail": "start=['潜在会员确认\\n入会意向']"
+    },
+    {
+      "name": "AC1 终点名称",
+      "ok": true,
+      "detail": "end=['流程终止\\n（已拒绝）', '会员经理完成\\n入驻后首次回访']"
+    },
+    {
+      "name": "AC1 每条泳道至少 1 个图元",
+      "ok": true,
+      "detail": "会员企业:6、招商:5、会员经理:6、管理层:1、财务:3、前台:2、运营:4、会员空间平台:3"
+    },
+    {
+      "name": "AC1 连线端点均存在",
+      "ok": true,
+      "detail": "edges=32，坏边=[]"
+    },
+    {
+      "name": "AC1 无孤立图元",
+      "ok": true,
+      "detail": "孤立=[]"
+    },
+    {
+      "name": "AC1 除终点外无断头步骤",
+      "ok": true,
+      "detail": "无出边=[]"
+    },
+    {
+      "name": "AC1 图元两两不重叠",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "AC1 图元均在泳道区内",
+      "ok": true,
+      "detail": "越界=[]"
+    },
+    {
+      "name": "AC1 主流程列序递增（仅回流边左向）",
+      "ok": true,
+      "detail": "异常=[]"
+    },
+    {
+      "name": "AC2 24 步六字段齐全",
+      "ok": true,
+      "detail": "steps=24，缺项=[]"
+    },
+    {
+      "name": "AC3 状态数=7",
+      "ok": true,
+      "detail": "意向、审核中、待补件、待签约、待开通、在籍、已拒绝"
+    },
+    {
+      "name": "AC3 状态名与需求一致",
+      "ok": true,
+      "detail": "意向、审核中、待补件、待签约、待开通、在籍、已拒绝"
+    },
+    {
+      "name": "AC3 流转端点与触发条件/岗位完整",
+      "ok": true,
+      "detail": "transitions=13，坏行=[]"
+    },
+    {
+      "name": "AC3 全部状态从意向可达",
+      "ok": true,
+      "detail": "可达=['在籍', '审核中', '已拒绝', '待开通', '待签约', '待补件', '意向']"
+    },
+    {
+      "name": "AC3 无孤立状态",
+      "ok": true,
+      "detail": "孤立=[]"
+    },
+    {
+      "name": "AC4 子流程引用≥2",
+      "ok": true,
+      "detail": "subprocess=3：SUB-01 报价审批、SUB-02 签约后交接、SUB-03 房态变更"
+    },
+    {
+      "name": "AC4 子流程标注被引用流程名",
+      "ok": true,
+      "detail": "报价审批（子流程）/编制报价并发起审批、签约后交接（子流程）/合同/开票/入驻信息移交、房态变更（子流程）/分配工位或房间"
+    },
+    {
+      "name": "FILE membership-onboarding-swimlane.png 存在且非空",
+      "ok": true,
+      "detail": "570 KB"
+    },
+    {
+      "name": "FILE membership-onboarding-swimlane.pdf 存在且非空",
+      "ok": true,
+      "detail": "167 KB"
+    },
+    {
+      "name": "FILE membership-onboarding-swimlane.drawio 存在且非空",
+      "ok": true,
+      "detail": "40 KB"
+    },
+    {
+      "name": "FILE membership-onboarding-steps-and-states.xlsx 存在且非空",
+      "ok": true,
+      "detail": "20 KB"
+    },
+    {
+      "name": "AC1 PNG 中 4 段阶段底色互不相同",
+      "ok": true,
+      "detail": "fills=4"
+    },
+    {
+      "name": "AC1 PNG 中 8 条泳道色条互不相同",
+      "ok": true,
+      "detail": "colors=8"
+    },
+    {
+      "name": "AC1 PNG 中网关菱形底色正确",
+      "ok": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "AC1 PNG 起终点描边配色（绿/红）",
+      "ok": true,
+      "detail": "start=(47, 125, 79) end=(169, 58, 46)"
+    },
+    {
+      "name": "FILE PDF 为真实矢量页",
+      "ok": true,
+      "detail": "pages=1"
+    },
+    {
+      "name": "FILE .drawio 可解析且 id 唯一",
+      "ok": true,
+      "detail": "cells=121 vertex=87 edge=32"
+    },
+    {
+      "name": "AC4 .drawio 中子流程用直角双边框矩形",
+      "ok": true,
+      "detail": "SUB-01、SUB-02、SUB-03"
+    },
+    {
+      "name": "AC1 .drawio 中网关为 rhombus",
+      "ok": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "AC2 xlsx 步骤说明表 24 行 × 11 列",
+      "ok": true,
+      "detail": "rows=24 cols=11 sheets=['1-步骤说明表', '2-状态枚举', '3-状态流转表', '4-图元清单', '5-说明']"
+    },
+    {
+      "name": "AC3 xlsx 状态枚举 7 行 / 流转 13 行",
+      "ok": true,
+      "detail": "states=7 transitions=13"
+    },
+    {
+      "name": "AC2 步骤表六字段无空值",
+      "ok": true,
+      "detail": "空单元格=[]"
+    },
+    {
+      "name": "AC1 xlsx 图元清单含 8 泳道/3 网关/3 子流程",
+      "ok": true,
+      "detail": "rows=17"
+    }
+  ],
+  "metrics": [
+    "PNG size=6400x2617 dpi=(199.9996, 199.9996)",
+    "lane separators detected=9 (expect 9 = 8 lanes + 1) at y=[291, 546, 800, 1055, 1309, 1564, 1818, 2073, 2327]",
+    "phase band fills at y=240: [(238, 244, 250), (243, 239, 249), (239, 246, 241), (251, 243, 236)]",
+    "lane accent colors=8 -> [(47, 111, 168), (192, 122, 30), (46, 125, 107), (107, 79, 160), (47, 125, 79), (31, 122, 140), (160, 75, 122), (74, 85, 104)]",
+    "start border rgb=(47, 125, 79) end border rgb=(169, 58, 46)",
+    "non-white pixel ratio=44.959%",
+    "PDF pages=1 MediaBox= 0 0 2304 942.1515314347 "
+  ]
+}

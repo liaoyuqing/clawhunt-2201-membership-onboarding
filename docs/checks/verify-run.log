@@ -1,0 +1,52 @@
+S1-BP-003 会员空间平台入会流程 · 交付自检报告
+==============================================================================
+断言 38/38 通过 · 规格 spec/process-model.json（30 图元 / 32 连线）
+
+[PASS] AC1 泳道数≥8 —— lanes=8 ['会员企业', '招商', '会员经理', '管理层', '财务', '前台', '运营', '会员空间平台']
+[PASS] AC1 泳道名称与需求一致 —— 会员企业、招商、会员经理、管理层、财务、前台、运营、会员空间平台
+[PASS] AC1 步骤数≥15 —— steps=24（任务 21 + 子流程 3）
+[PASS] AC1 排他网关≥2 —— gateways=3：资格审核结论、首期款到账校验、房态满足校验
+[PASS] AC1 网关均为菱形且标 X —— 渲染器统一绘制菱形 + 内部 X 标记
+[PASS] AC1 起点名称 —— start=['潜在会员确认\n入会意向']
+[PASS] AC1 终点名称 —— end=['流程终止\n（已拒绝）', '会员经理完成\n入驻后首次回访']
+[PASS] AC1 每条泳道至少 1 个图元 —— 会员企业:6、招商:5、会员经理:6、管理层:1、财务:3、前台:2、运营:4、会员空间平台:3
+[PASS] AC1 连线端点均存在 —— edges=32，坏边=[]
+[PASS] AC1 无孤立图元 —— 孤立=[]
+[PASS] AC1 除终点外无断头步骤 —— 无出边=[]
+[PASS] AC1 图元两两不重叠 —— overlap=[]
+[PASS] AC1 图元均在泳道区内 —— 越界=[]
+[PASS] AC1 主流程列序递增（仅回流边左向） —— 异常=[]
+[PASS] AC2 24 步六字段齐全 —— steps=24，缺项=[]
+[PASS] AC3 状态数=7 —— 意向、审核中、待补件、待签约、待开通、在籍、已拒绝
+[PASS] AC3 状态名与需求一致 —— 意向、审核中、待补件、待签约、待开通、在籍、已拒绝
+[PASS] AC3 流转端点与触发条件/岗位完整 —— transitions=13，坏行=[]
+[PASS] AC3 全部状态从意向可达 —— 可达=['在籍', '审核中', '已拒绝', '待开通', '待签约', '待补件', '意向']
+[PASS] AC3 无孤立状态 —— 孤立=[]
+[PASS] AC4 子流程引用≥2 —— subprocess=3：SUB-01 报价审批、SUB-02 签约后交接、SUB-03 房态变更
+[PASS] AC4 子流程标注被引用流程名 —— 报价审批（子流程）/编制报价并发起审批、签约后交接（子流程）/合同/开票/入驻信息移交、房态变更（子流程）/分配工位或房间
+[PASS] FILE membership-onboarding-swimlane.png 存在且非空 —— 570 KB
+[PASS] FILE membership-onboarding-swimlane.pdf 存在且非空 —— 167 KB
+[PASS] FILE membership-onboarding-swimlane.drawio 存在且非空 —— 40 KB
+[PASS] FILE membership-onboarding-steps-and-states.xlsx 存在且非空 —— 20 KB
+[PASS] AC1 PNG 中 4 段阶段底色互不相同 —— fills=4
+[PASS] AC1 PNG 中 8 条泳道色条互不相同 —— colors=8
+[PASS] AC1 PNG 中网关菱形底色正确 —— 3/3
+[PASS] AC1 PNG 起终点描边配色（绿/红） —— start=(47, 125, 79) end=(169, 58, 46)
+[PASS] FILE PDF 为真实矢量页 —— pages=1
+[PASS] FILE .drawio 可解析且 id 唯一 —— cells=121 vertex=87 edge=32
+[PASS] AC4 .drawio 中子流程用直角双边框矩形 —— SUB-01、SUB-02、SUB-03
+[PASS] AC1 .drawio 中网关为 rhombus —— 3/3
+[PASS] AC2 xlsx 步骤说明表 24 行 × 11 列 —— rows=24 cols=11 sheets=['1-步骤说明表', '2-状态枚举', '3-状态流转表', '4-图元清单', '5-说明']
+[PASS] AC3 xlsx 状态枚举 7 行 / 流转 13 行 —— states=7 transitions=13
+[PASS] AC2 步骤表六字段无空值 —— 空单元格=[]
+[PASS] AC1 xlsx 图元清单含 8 泳道/3 网关/3 子流程 —— rows=17
+
+PNG/PDF 度量（像素级复核）
+------------------------------------------------------------------------------
+PNG size=6400x2617 dpi=(199.9996, 199.9996)
+lane separators detected=9 (expect 9 = 8 lanes + 1) at y=[291, 546, 800, 1055, 1309, 1564, 1818, 2073, 2327]
+phase band fills at y=240: [(238, 244, 250), (243, 239, 249), (239, 246, 241), (251, 243, 236)]
+lane accent colors=8 -> [(47, 111, 168), (192, 122, 30), (46, 125, 107), (107, 79, 160), (47, 125, 79), (31, 122, 140), (160, 75, 122), (74, 85, 104)]
+start border rgb=(47, 125, 79) end border rgb=(169, 58, 46)
+non-white pixel ratio=44.959%
+PDF pages=1 MediaBox= 0 0 2304 942.1515314347 

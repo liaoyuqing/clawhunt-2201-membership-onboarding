@@ -1,0 +1,470 @@
+{
+  "meta": {
+    "title": "会员空间平台 · 会员企业入会流程泳道图",
+    "subtitle": "S1-BP-003 v1.0 · 资格审核 → 会员开通 → 入驻引导",
+    "version": "1.0.0",
+    "basis": "需求原文 S1-BP-003（Stage i 蓝图与命名 / 业务蓝图与流程图）",
+    "note": "所有企业、人员、金额均为虚构样例；不出现任何真实客户名称与个人信息。"
+  },
+  "lanes": [
+    {
+      "id": "MEMBER",
+      "name": "会员企业",
+      "role": "企业申请人 / 企业管理员（小程序端）"
+    },
+    {
+      "id": "BD",
+      "name": "招商",
+      "role": "招商业务员 / 招商主管"
+    },
+    {
+      "id": "AM",
+      "name": "会员经理",
+      "role": "会员经理（入会方案与入驻服务责任人）"
+    },
+    {
+      "id": "MGMT",
+      "name": "管理层",
+      "role": "运营副总 / 总经理（授权与例外审批）"
+    },
+    {
+      "id": "FIN",
+      "name": "财务",
+      "role": "财务专员 / 出纳（认款与开票）"
+    },
+    {
+      "id": "FRONT",
+      "name": "前台",
+      "role": "前台接待（制卡、发放与登记）"
+    },
+    {
+      "id": "OPS",
+      "name": "运营",
+      "role": "空间运营 / 社区运营（房态、社群）"
+    },
+    {
+      "id": "PLATFORM",
+      "name": "会员空间平台",
+      "role": "系统（会员数据中台、CRM、小程序、审批与消息）"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "START",
+      "type": "start",
+      "lane": "MEMBER",
+      "col": 1,
+      "label": "潜在会员确认\n入会意向"
+    },
+    {
+      "id": "S01",
+      "type": "task",
+      "lane": "BD",
+      "col": 2,
+      "label": "登记入会线索\n创建申请单"
+    },
+    {
+      "id": "S02",
+      "type": "task",
+      "lane": "MEMBER",
+      "col": 3,
+      "label": "提交入会申请表\n（信息/代码/行业/联系人）"
+    },
+    {
+      "id": "S03",
+      "type": "task",
+      "lane": "PLATFORM",
+      "col": 4,
+      "label": "申请单校验与\n工商核验（接口桩）"
+    },
+    {
+      "id": "S04",
+      "type": "task",
+      "lane": "BD",
+      "col": 5,
+      "label": "资格审核\n行业/存续/黑名单\n限 2 个工作日"
+    },
+    {
+      "id": "G1",
+      "type": "gateway",
+      "lane": "BD",
+      "col": 6,
+      "label": "X",
+      "name": "资格审核结论"
+    },
+    {
+      "id": "S05",
+      "type": "task",
+      "lane": "MEMBER",
+      "col": 7,
+      "label": "补件并重新提交\n（企业侧 3 个工作日）"
+    },
+    {
+      "id": "S24",
+      "type": "task",
+      "lane": "BD",
+      "col": 7,
+      "label": "拒绝入会并归档\n（含复议入口）"
+    },
+    {
+      "id": "END_REJ",
+      "type": "end",
+      "lane": "BD",
+      "col": 8,
+      "label": "流程终止\n（已拒绝）"
+    },
+    {
+      "id": "S06",
+      "type": "task",
+      "lane": "AM",
+      "col": 8,
+      "label": "确定会员等级\n与权益方案"
+    },
+    {
+      "id": "S07",
+      "type": "task",
+      "lane": "MGMT",
+      "col": 9,
+      "label": "审批权益方案\n（授权外/折扣例外）"
+    },
+    {
+      "id": "S08",
+      "type": "subprocess",
+      "lane": "AM",
+      "col": 10,
+      "label": "报价审批（子流程）\n编制报价并发起审批",
+      "sub": {
+        "code": "SUB-01",
+        "name": "报价审批"
+      }
+    },
+    {
+      "id": "S09",
+      "type": "task",
+      "lane": "MEMBER",
+      "col": 11,
+      "label": "合同用印与\n电子签署"
+    },
+    {
+      "id": "S10",
+      "type": "subprocess",
+      "lane": "AM",
+      "col": 12,
+      "label": "签约后交接（子流程）\n合同/开票/入驻信息移交",
+      "sub": {
+        "code": "SUB-02",
+        "name": "签约后交接"
+      }
+    },
+    {
+      "id": "S11",
+      "type": "task",
+      "lane": "PLATFORM",
+      "col": 13,
+      "label": "生成应收账单\n与收款单"
+    },
+    {
+      "id": "S12",
+      "type": "task",
+      "lane": "MEMBER",
+      "col": 14,
+      "label": "支付首期款"
+    },
+    {
+      "id": "S13",
+      "type": "task",
+      "lane": "FIN",
+      "col": 15,
+      "label": "认款与流水勾对"
+    },
+    {
+      "id": "G2",
+      "type": "gateway",
+      "lane": "FIN",
+      "col": 16,
+      "label": "X",
+      "name": "首期款到账校验"
+    },
+    {
+      "id": "S14",
+      "type": "task",
+      "lane": "FIN",
+      "col": 17,
+      "label": "补缴通知与订单挂起\n（宽限 10 个工作日）"
+    },
+    {
+      "id": "S15",
+      "type": "task",
+      "lane": "PLATFORM",
+      "col": 18,
+      "label": "开通企业账号\n认证企业管理员\n限 1 个工作日"
+    },
+    {
+      "id": "S16",
+      "type": "task",
+      "lane": "MEMBER",
+      "col": 19,
+      "label": "管理员在小程序\n添加员工与角色"
+    },
+    {
+      "id": "S17",
+      "type": "subprocess",
+      "lane": "OPS",
+      "col": 20,
+      "label": "房态变更（子流程）\n分配工位或房间",
+      "sub": {
+        "code": "SUB-03",
+        "name": "房态变更"
+      }
+    },
+    {
+      "id": "G3",
+      "type": "gateway",
+      "lane": "OPS",
+      "col": 21,
+      "label": "X",
+      "name": "房态满足校验"
+    },
+    {
+      "id": "S18",
+      "type": "task",
+      "lane": "OPS",
+      "col": 22,
+      "label": "房态调整\n或候补排队"
+    },
+    {
+      "id": "S19",
+      "type": "task",
+      "lane": "FRONT",
+      "col": 22,
+      "label": "制作门禁卡\n（权限范围/有效期）"
+    },
+    {
+      "id": "S20",
+      "type": "task",
+      "lane": "FRONT",
+      "col": 23,
+      "label": "发放门禁卡\n与入驻包"
+    },
+    {
+      "id": "S21",
+      "type": "task",
+      "lane": "OPS",
+      "col": 24,
+      "label": "拉入会员社群\n发放欢迎资料"
+    },
+    {
+      "id": "S22",
+      "type": "task",
+      "lane": "AM",
+      "col": 25,
+      "label": "入驻引导\n（带看/设施/规则）"
+    },
+    {
+      "id": "S23",
+      "type": "task",
+      "lane": "AM",
+      "col": 26,
+      "label": "7 天内首次回访\n（满意度/需求）"
+    },
+    {
+      "id": "END",
+      "type": "end",
+      "lane": "AM",
+      "col": 27,
+      "label": "会员经理完成\n入驻后首次回访"
+    }
+  ],
+  "edges": [
+    {
+      "from": "START",
+      "to": "S01",
+      "route": "drop"
+    },
+    {
+      "from": "S01",
+      "to": "S02",
+      "route": "raise"
+    },
+    {
+      "from": "S02",
+      "to": "S03",
+      "route": "drop"
+    },
+    {
+      "from": "S03",
+      "to": "S04",
+      "route": "raise"
+    },
+    {
+      "from": "S04",
+      "to": "G1",
+      "route": "h"
+    },
+    {
+      "from": "G1",
+      "to": "S06",
+      "route": "drop",
+      "label": "通过",
+      "ldx": 14,
+      "ldy": -12
+    },
+    {
+      "from": "G1",
+      "to": "S05",
+      "route": "raise",
+      "label": "补件",
+      "ldx": -6,
+      "ldy": 14
+    },
+    {
+      "from": "S05",
+      "to": "S04",
+      "route": "corner_ld",
+      "label": "补件后复审",
+      "ldx": 0,
+      "ldy": -12
+    },
+    {
+      "from": "G1",
+      "to": "S24",
+      "route": "h",
+      "label": "拒绝",
+      "ldx": 0,
+      "ldy": -9
+    },
+    {
+      "from": "S24",
+      "to": "END_REJ",
+      "route": "h"
+    },
+    {
+      "from": "S06",
+      "to": "S07",
+      "route": "drop"
+    },
+    {
+      "from": "S07",
+      "to": "S08",
+      "route": "raise"
+    },
+    {
+      "from": "S08",
+      "to": "S09",
+      "route": "raise"
+    },
+    {
+      "from": "S09",
+      "to": "S10",
+      "route": "drop"
+    },
+    {
+      "from": "S10",
+      "to": "S11",
+      "route": "drop"
+    },
+    {
+      "from": "S11",
+      "to": "S12",
+      "route": "raise"
+    },
+    {
+      "from": "S12",
+      "to": "S13",
+      "route": "drop"
+    },
+    {
+      "from": "S13",
+      "to": "G2",
+      "route": "h"
+    },
+    {
+      "from": "G2",
+      "to": "S15",
+      "route": "drop",
+      "label": "已到账",
+      "ldx": 16,
+      "ldy": -12
+    },
+    {
+      "from": "G2",
+      "to": "S14",
+      "route": "h",
+      "label": "未到账",
+      "ldx": 0,
+      "ldy": -9
+    },
+    {
+      "from": "S14",
+      "to": "S12",
+      "route": "corner_ul",
+      "label": "补缴后重新认款",
+      "ldx": -40,
+      "ldy": -10
+    },
+    {
+      "from": "S15",
+      "to": "S16",
+      "route": "raise"
+    },
+    {
+      "from": "S16",
+      "to": "S17",
+      "route": "drop"
+    },
+    {
+      "from": "S17",
+      "to": "G3",
+      "route": "h"
+    },
+    {
+      "from": "G3",
+      "to": "S18",
+      "route": "h",
+      "label": "需调整",
+      "ldx": 0,
+      "ldy": -9
+    },
+    {
+      "from": "S18",
+      "to": "S17",
+      "route": "loop",
+      "label": "调整后复配",
+      "ldx": -30,
+      "ldy": -8
+    },
+    {
+      "from": "G3",
+      "to": "S19",
+      "route": "raise",
+      "label": "可分配",
+      "ldx": 16,
+      "ldy": 12
+    },
+    {
+      "from": "S19",
+      "to": "S20",
+      "route": "h"
+    },
+    {
+      "from": "S20",
+      "to": "S21",
+      "route": "drop"
+    },
+    {
+      "from": "S21",
+      "to": "S22",
+      "route": "raise"
+    },
+    {
+      "from": "S22",
+      "to": "S23",
+      "route": "h"
+    },
+    {
+      "from": "S23",
+      "to": "END",
+      "route": "h"
+    }
+  ]
+}
